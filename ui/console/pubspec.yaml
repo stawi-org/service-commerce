@@ -14,7 +14,7 @@ dependencies:
 
   # Core infrastructure
   antinvestor_ui_core: ^0.10.0
-  antinvestor_auth_runtime: ^0.6.1
+  antinvestor_auth_runtime: ^0.7.0
 
   # Commerce UI packages (this repo)
   antinvestor_ui_catalog:

@@ -105,10 +105,12 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/'}) {
       final authState = ref.read(consoleAuthStateProvider);
       return resolveAuthRedirect(
         uri: state.uri,
-        isLoading: authState.isLoading,
-        isAuthenticated:
-            authState.whenOrNull(data: (s) => s == AuthState.authenticated) ??
-            false,
+        // Waiting for the provider's first value, or the runtime still
+        // restoring/refreshing its session, both count as loading. A
+        // previously authenticated operator stays in the app while the
+        // runtime refreshes in the background.
+        isLoading: authState.isLoading || authState.value == AuthState.loading,
+        isAuthenticated: authState.value == AuthState.authenticated,
       );
     },
     routes: [
